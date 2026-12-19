@@ -1,8 +1,15 @@
 # studying---fastMM
 
+Paper : src > live > session >  warm standby    
 
+```cpp
 std::unique_ptr<venues::Venue> venue;
 PaperVenue* paper = nullptr;
+slot->paper = p.get()
+s->paper->quotes() or...          
+
+```
+
 
 <details>
 <summary><code>class PaperVenue final : public venues::Venue</code></summary>
@@ -10,24 +17,24 @@ PaperVenue* paper = nullptr;
 ```cpp
 class PaperVenue final : public venues::Venue {
  public:
-  PaperVenue(std::unique_ptr<venues::Venue> inner, bool replace);
+  PaperVenue(std::unique_ptr<venues::Venue> inner, bool replace);    //Constructor declaration
 
-  [[nodiscard]] VenueId id() const noexcept override { return inner_->id(); }
-  [[nodiscard]] std::string_view name() const noexcept override { return inner_->name(); }
-  [[nodiscard]] venues::VenueCaps caps() const noexcept override;
+  [[nodiscard]] VenueId id() const noexcept override { return inner_->id(); }                    //inner > base class subobject. > vtbl > id()    , venue id 
+  [[nodiscard]] std::string_view name() const noexcept override { return inner_->name(); }       // id's name : "binance"
+  [[nodiscard]] venues::VenueCaps caps() const noexcept override;                                //the underlying connector’s capabilities  
 
-  Result<void, std::string> load_reference_data(InstrumentTable& instruments) override {
+  Result<void, std::string> load_reference_data(InstrumentTable& instruments) override {         // Load instrument information and trading rules.
     return inner_->load_reference_data(instruments);
   }
 
-  bool refresh_rules() override { return inner_->refresh_rules(); }
+  bool refresh_rules() override { return inner_->refresh_rules(); }                              // Reload and update the trading rules for registered instruments.
 
-  Result<std::vector<venues::VenueFee>, std::string> account_fees(
+  Result<std::vector<venues::VenueFee>, std::string> account_fees(                               // Query the trading fee rates that apply to the account for the specified instruments.
       const InstrumentTable& instruments) override {
     return inner_->account_fees(instruments);
   }
 
-  [[nodiscard]] bool refused_account_settings() const noexcept override {
+  [[nodiscard]] bool refused_account_settings() const noexcept override {                        //// Check whether the underlying connector reports rejected account settings.
     return inner_->refused_account_settings();
   }
 
