@@ -1,6 +1,7 @@
 # studying---fastMM
 
-1. paper hierarchy [a tour of cpp 4-5]
+1. paper - src > live > session > warm standby
+   Related Theory : hierarchy [A Tour of C++ Study Notes](https://github.com/parkgeondae369-cmd/Studying---A-tour-of-C-)
 
 ```cpp
 std::unique_ptr<venues::Venue> venue;
