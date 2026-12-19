@@ -1,6 +1,6 @@
 # studying---fastMM
 
-1. Paper : src > live > session >  warm standby    
+1. paper hierarchy [a tour of cpp 4-5]
 
 ```cpp
 std::unique_ptr<venues::Venue> venue;
