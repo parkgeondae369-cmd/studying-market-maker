@@ -5,7 +5,6 @@
 ![C++ class hierarchies walkthrough](./cpp-class-hierarchies-slow.gif)
 
 
-<img width="429" height="291" alt="image" src="https://github.com/user-attachments/assets/8563a18c-da72-4bfb-bf9d-0918b9e6d9b9" />
 
 class Circle is derived from class Shape
 
