@@ -102,7 +102,7 @@ void user()
 {
 std::vector<Shape∗> v;
 while (cin)
-v.push_back(read_shape(cin));       //object creation > store a pointer in a vector.
+v.push_back(read_shape(cin));       //object creation by read_shape > store a pointer in a vector.
 draw_all(v);       //call draw
 rotate_all(v,45);
 for (auto p : v)
