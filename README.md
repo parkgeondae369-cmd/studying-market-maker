@@ -1,6 +1,6 @@
 # studying---fastMM
 
-Paper : src > live > session >  warm standby    
+1. Paper : src > live > session >  warm standby    
 
 ```cpp
 std::unique_ptr<venues::Venue> venue;
