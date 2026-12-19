@@ -77,11 +77,40 @@ private:
   Shape∗ mouth;
 };
 ```
+5. object creation > draw
 
-5. DRAW
+```cpp   
+enum class Kind { circle, triangle , smiley };
+Shape∗ read_shape(istream& is)
+{
 
-```cpp
-void Smiley::draw()
+switch (k) {
+case Kind::circle:
+return new Circle{p,r};
+case Kind::triangle:
+return new Triangle{p1,p2,p3};
+case Kind::smiley:
+Smiley∗ ps = new Smiley{p,r};
+ps−>add_eye(e1);
+ps−>add_eye(e2);
+ps−>set_mouth(m);
+return ps;
+}
+}
+
+void user()
+{
+std::vector<Shape∗> v;
+while (cin)
+v.push_back(read_shape(cin));       //object creation > store a pointer in a vector.
+draw_all(v);       //call draw
+rotate_all(v,45);
+for (auto p : v)
+delete p;
+}
+
+
+void Smiley::draw()     
 {
   Circle::draw();
   for (auto p : eyes)
@@ -89,3 +118,6 @@ void Smiley::draw()
   mouth−>draw();
 }
 ```
+
+
+
