@@ -81,7 +81,7 @@ private:
   Shape∗ mouth;
 };
 ```
-5. object creation > draw
+5. object creation > draw > delete 
 
 ```cpp   
 enum class Kind { circle, triangle , smiley };
@@ -110,7 +110,7 @@ v.push_back(read_shape(cin));       //object creation by read_shape > store a po
 draw_all(v);       //call draw
 rotate_all(v,45);
 for (auto p : v)
-delete p;
+delete p;                        //delete
 }
 
 
