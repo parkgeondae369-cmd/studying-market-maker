@@ -17,13 +17,17 @@
 **5. insider want to maximize expected profit.**
  <br><img width="376" height="74" alt="image" src="https://github.com/user-attachments/assets/89578e3d-3230-4bec-b20f-67b10d6e755a" /><br><br>
  using  S(x+u), <br><br>
- <img width="322" height="57" alt="image" src="https://github.com/user-attachments/assets/bc102c2c-90ed-4cb2-b39c-fd47422f9c59" /><br>
- insider konws x,v <br>
- <br>limit(x) <img width="190" height="45" alt="image" src="https://github.com/user-attachments/assets/6291751d-b3fc-40f8-a2e2-9af854817ca0" /> <br>
+ /??/
  <img width="270" height="55" alt="image" src="https://github.com/user-attachments/assets/572ce78e-f0de-41d6-bf92-7bc57ecd164d" />, <img width="161" height="49" alt="image" src="https://github.com/user-attachments/assets/b36ae467-6f38-4b8d-9a7d-b305381df6b1" /><br>
  <img width="319" height="54" alt="image" src="https://github.com/user-attachments/assets/e1a73d9b-0357-42b6-8568-a94128ae5f26" /><br><br>
 
-**6.** 
+**6.MMs only know x+u**<br><br>
+<img width="410" height="58" alt="image" src="https://github.com/user-attachments/assets/adab554e-8235-4b1a-9739-44a99ba738dc" /><br>
+
+<img width="590" height="88" alt="image" src="https://github.com/user-attachments/assets/bc9e952b-5230-4a1e-aa95-f4892b9b156f" /><br><br>
+
+
+
  
 
 
