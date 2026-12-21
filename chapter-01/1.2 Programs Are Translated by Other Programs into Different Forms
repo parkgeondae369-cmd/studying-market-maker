@@ -3,11 +3,37 @@
 
 ![From C source file to executable](./hello-disk-diagram.png)
 
+
 How to translate a C source program into an executable object program ? 
 
 
+![The C compilation system](<./ChatGPT 이미지 2026년 12월 21일 오전 10_32_04.png>)
 
 
+1.Preprocessing phase : preprocessor modifies the original C program according to directives
+        >> #include <stdio.h> : processor reads stdio.h and  inserts the contents of stdio.h into the program text
+
+
+2.  Compilation phase : translates the text file hello.i into the text file hello.s, which contains an assembly-language program
+
+```cpp
+ #include <stdio.h>
+
+ int main()
+ {
+ printf("hello, world\n");
+ return 0;
+ }        
+
+ main:
+ subq $8, %rsp
+ movl $.LC0, %edi
+ call puts
+ movl $0, %eax
+ addq $8, %rsp
+ ret
+
+```
 
 
 
