@@ -1,14 +1,34 @@
+# studying---Computer-Systems-A-Programmers-Perspective
+
 [A Tour of Computer Systems]
 
-1.1 Information Is Bits + Context 39
-1.2 Programs Are Translated by Other Programs into Different Forms 40
-1.3 It Pays to Understand How Compilation Systems Work 42
-1.4 Processors Read and Interpret Instructions Stored in Memory 43
-1.5 Caches Matter 47
-1.6 Storage Devices Form a Hierarchy 50
-1.7 The Operating System Manages the Hardware 50
-1.8 Systems Communicate with Other Systems Using Networks 55
-1.9 Important Themes 58
-1.10 Summary 63
-Bibliographic Notes 64
-Solutions to Practice Problems 64
+[1.1 Information Is Bits + Context]
+
+<img width="1122" height="1700" alt="image" src="https://github.com/user-attachments/assets/a2f466b5-0d93-4467-a849-da51338c12bd" />
+
+
+Source file example 
+#include <stdio.h>
+
+```cpp
+ int main()
+ {
+ printf("hello, world\n");
+ return 0;
+ }
+```
+
+1. systems represent text characters using the ASCII (1byte = 8bits)
+   >> character '#' : integer value 35  /  text line is terminated : '\n' = 10
+
+2. 
+
+
+*terminology
+1. Source file(program) : A file that contains source code.( as a sequence of bytes)
+
+
+
+
+
+
