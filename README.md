@@ -15,7 +15,7 @@
 
 5. insider want to maximize expected profit<br><br>
  <img width="376" height="74" alt="image" src="https://github.com/user-attachments/assets/89578e3d-3230-4bec-b20f-67b10d6e755a" /><br><br>
- <br>using  S(x+u) = E(v l x+u ), <br>
+ <br>using  S(x+u) = E(v l x+u ), <br><br>
  <img width="322" height="57" alt="image" src="https://github.com/user-attachments/assets/bc102c2c-90ed-4cb2-b39c-fd47422f9c59" /><br><br>
  <br>insider konws x,v <br>
  <br>limit(x) <img width="190" height="45" alt="image" src="https://github.com/user-attachments/assets/6291751d-b3fc-40f8-a2e2-9af854817ca0" /> <br><br>
