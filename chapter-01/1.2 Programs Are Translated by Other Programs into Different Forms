@@ -25,8 +25,8 @@ How to translate a C source program into an executable object program ?
  return 0;
  }        
 
- main:
- subq $8, %rsp
+ main:                
+ subq $8, %rsp              
  movl $.LC0, %edi
  call puts
  movl $0, %eax
