@@ -1,5 +1,7 @@
 # Studying-Algorithmic_and_High_Frequency_Trading
-**2.2 Trading on an Informational Advantage**
+**2.2 Trading on an Informational Advantage**<br><br>
+**Kyle model**
+<br><br>
 
 **1. In the market, there are three types of traders:**
    <br>> insider who knows exact future cash value trades the numberof shares, x(v) 
