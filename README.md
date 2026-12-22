@@ -5,7 +5,7 @@
 
 **1. In the market, there are three types of traders:**
    <br>> insider who knows exact future cash value trades the numberof shares, x(v) 
-   <br>> liquidity traders who need to execute trades (random quantity u>0 = buy) whatever the cost.  
+   <br>> liquidity traders who need to execute trades (random quantity u>0 = buy) whatever the cost.
    <br>> large number of risk-neutral MMs <br><br><br>
 **2. insider sells x(v) when v < E(v) = u  to leverage his informational advantage** <br><br><br>
 **3. But MMs will not set S as E(v).** <br><br><br>
