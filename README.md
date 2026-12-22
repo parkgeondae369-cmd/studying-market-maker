@@ -1,6 +1,4 @@
 # Studying-Algorithmic_and_High_Frequency_Trading
-
-
 **2.2 Trading on an Informational Advantage**
 
 **1. In the market, there are three types of traders:**
@@ -10,22 +8,33 @@
 **2. insider sells x(v) when v < E(v) = u  to leverage his informational advantage** <br><br><br>
 **3. But MMs will not set S as E(v).** <br><br><br>
 **4. MMs observe x(v)+u. and set S(x+u) = E(v l x+u )**   <br><br>
-<br><img width="367" height="53" alt="image" src="https://github.com/user-attachments/assets/7c4477e6-454a-420b-9abb-07d73104617f" /> [2.1.3 ] <br><br><br>
+<details>
+<summary>Show formula</summary>
+<br><img width="367" height="53" alt="image" src="https://github.com/user-attachments/assets/7c4477e6-454a-420b-9abb-07d73104617f" /> [2.1.3 ] 
+</details>   
+<br><br><br>
  
 
 
 **5. insider want to maximize expected profit.**
- <br><img width="376" height="74" alt="image" src="https://github.com/user-attachments/assets/89578e3d-3230-4bec-b20f-67b10d6e755a" /><br><br>
+<details>
+<summary>Show formula</summary>
+<br><img width="376" height="74" alt="image" src="https://github.com/user-attachments/assets/89578e3d-3230-4bec-b20f-67b10d6e755a" /><br><br>
  using  S(x+u), <br><br>
  /??/
  <img width="270" height="55" alt="image" src="https://github.com/user-attachments/assets/572ce78e-f0de-41d6-bf92-7bc57ecd164d" />, <img width="161" height="49" alt="image" src="https://github.com/user-attachments/assets/b36ae467-6f38-4b8d-9a7d-b305381df6b1" /><br>
  <img width="319" height="54" alt="image" src="https://github.com/user-attachments/assets/e1a73d9b-0357-42b6-8568-a94128ae5f26" /><br><br>
+</details>
 
 **6.MMs only know x+u**<br><br>
+<details>
+<summary>Show formula</summary>
+
 <img width="410" height="58" alt="image" src="https://github.com/user-attachments/assets/adab554e-8235-4b1a-9739-44a99ba738dc" /><br>
 
 <img width="590" height="88" alt="image" src="https://github.com/user-attachments/assets/bc9e952b-5230-4a1e-aa95-f4892b9b156f" /><br><br>
 
+</details>
 
 
  
