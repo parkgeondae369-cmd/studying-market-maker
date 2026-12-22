@@ -35,7 +35,18 @@ using  S(x+u), <br><br>
 
 <img width="590" height="88" alt="image" src="https://github.com/user-attachments/assets/bc9e952b-5230-4a1e-aa95-f4892b9b156f" /><br><br>
 
-</details>
+
+
+MMs know distribution of v, u<br><br>
+<img width="272" height="52" alt="image" src="https://github.com/user-attachments/assets/1499ad47-2178-40b8-bb7a-b2eb8ba57956" /><br><br>
+v ,u are independent.<br><br>
+<img width="240" height="71" alt="image" src="https://github.com/user-attachments/assets/0af81a10-9add-42ac-b397-501cb7132162" /><br><br>
+<img width="381" height="122" alt="image" src="https://github.com/user-attachments/assets/f6a04059-a9a7-403c-ae82-0d0c7083caee" />
+</details><br><br>
+
+
+
+
 
 
  
