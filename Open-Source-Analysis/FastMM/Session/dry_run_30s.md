@@ -16,7 +16,7 @@ All timestamps below are in UTC (`03:27:xx.xxx`).
 
 
 <br> **1.How config.toml to be used**<br>
-<img width="1344" height="756" alt="image" src="./images/617c4e86-4b40-404a-b27f-f3b4817a315b.png" /><br>
+<img width="1344" height="756" alt="image" src="/images/617c4e86-4b40-404a-b27f-f3b4817a315b.png" /><br>
 
 <br>1. file path <br>
 CLI::App app <br>app.add_option("--config", opts.config_path, "engine / venue / strategy configuration (required)")
