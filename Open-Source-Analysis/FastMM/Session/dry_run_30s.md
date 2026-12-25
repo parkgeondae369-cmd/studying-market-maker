@@ -22,7 +22,8 @@ All timestamps below are in UTC (`03:27:xx.xxx`).
 <br>app.add_option("--config", opts.config_path, "engine / venue / strategy configuration (required)")
       ->option_text("<file>");
 <br> >> The file path provided after --config is stored in opts.config_path
-<br> 2. Config::LoadOptions lo; //api key
+<br><br> 2. stored to cfg<br>
+Config::LoadOptions lo; //api key
 <br>&emsp;&emsp; cfg = Config::load(opts.config_path, lo)  >> parse() >> doc : stored to cfg.
 
 
