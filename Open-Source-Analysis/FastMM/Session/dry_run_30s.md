@@ -24,7 +24,7 @@ All timestamps below are in UTC (`03:27:xx.xxx`).
 <br> >> The file path provided after --config is stored in opts.config_path
 <br><br> 2. stored to cfg<br>
 Config::LoadOptions lo; //api key
-<br>&emsp;&emsp; cfg = Config::load(opts.config_path, lo)  >> parse() >> doc : stored to cfg.
+<br> cfg = Config::load(opts.config_path, lo)  >> parse() >> doc : stored to cfg.
 
 
 
