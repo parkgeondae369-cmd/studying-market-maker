@@ -9,9 +9,11 @@ FIXED CONFIGURATION (`config.toml`)
 - Mode                : dry_run
 
 All timestamps below are in UTC (`03:27:xx.xxx`).
-Thread IDs:
-  [5599] Session (Main)
-  [5604] Binance Network
-  [5605] Engine
+<br>Thread IDs:
+ <br> [5599] Session (Main)
+ <br> [5604] Binance Network
+  <br>[5605] Engine
+
+
 
 
