@@ -66,6 +66,13 @@ deps.params = cfg.strategy.params;
 <br>>>before control loop start.
 <br>
 ```cpp 
+
+struct StrategyEntry {
+  using Factory = std::unique_ptr<IEngineRunner> (*)(TransportKind, RunnerDeps&);
+  std::array<Factory, kTransportKinds> factories{}; 
+  }
+
+  
 [[nodiscard]] std::unique_ptr<IEngineRunner> make(std::string_view name,
                                                     TransportKind kind,
                                                     RunnerDeps& deps) const {
@@ -85,3 +92,12 @@ try {
   }
 ```
 
+<br>**4. live_factory**
+
+
+```cpp
+std::unique_ptr<IEngineRunner> runner;
+
+
+  
+```  
