@@ -62,6 +62,26 @@ ParamMap params;
 deps.params = cfg.strategy.params;
 
 ```
-<br> **3.**
+<br> **3.strategy registry**
+<br>>>before control loop start.
+<br>
+```cpp 
+[[nodiscard]] std::unique_ptr<IEngineRunner> make(std::string_view name,
+                                                    TransportKind kind,
+                                                    RunnerDeps& deps) const {
+    const StrategyEntry* e = find(name);
+    if (e == nullptr || !e->supports(kind)) return nullptr;
+    return e->factories[static_cast<std::size_t>(kind)](kind, deps);
+  }
 
+  
+try {
+    runner = custom != nullptr
+                 ? custom->make(deps)
+                 : StrategyRegistry::instance().make(strategy->name, TransportKind::Live, deps);
+  } catch (const std::exception& e) {
+    std::fprintf(stderr, "%s: %s\n", prog, e.what());
+    return kExitConfig;
+  }
+```
 
