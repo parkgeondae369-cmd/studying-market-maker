@@ -15,17 +15,53 @@ All timestamps below are in UTC (`03:27:xx.xxx`).
   <br>[5605] Engine
 
 
-<br> **1.How config.toml to be used**<br>
-<img width="1344" height="756" alt="image" src="/images/617c4e86-4b40-404a-b27f-f3b4817a315b.png" /><br>
+<br> **[How config.toml to be used]**
+<br><img width="1344" height="756" alt="image" src="/images/617c4e86-4b40-404a-b27f-f3b4817a315b.png" /><br>
+<img width="1344" height="756" alt="image" src="https://github.com/user-attachments/assets/b7d55a74-8e5c-4d58-800e-5e5c68ba4887" />
 
-<br>1. file path <br>
+<br>**1. file path** <br>
 CLI::App app <br>app.add_option("--config", opts.config_path, "engine / venue / strategy configuration (required)")
       ->option_text("<file>");
 <br> >> The file path provided after --config is stored in opts.config_path
-<br><br> 2. stored to cfg<br>
+<br><br> **2. stored to cfg**<br>
+
 Config::LoadOptions lo; //api key
 <br> cfg = Config::load(opts.config_path, lo)  >> parse() >> doc : stored to cfg.
 
+<br> **2.1 strategy** 
+```cpp
+class StrategyRegistry { 
+~~~ 
+nodiscard const StrategyEntry* find(std::stringview name) const noexcept {
+ for (const StrategyEntry& e : entries) {
+ if (e.name == name) return &e;
+ }
+ return nullptr;
+~~~
+private:
+    std::vector<StrategyEntry> entries_;
+};
 
+const StrategyEntry* const strategy =
+      custom != nullptr ? nullptr : StrategyRegistry::instance().find(cfg.strategy.name);
+  if (custom != nullptr && !custom->make) {
+    std::fprintf(
+        stderr, "%s: the strategy '%s' has no runner factory\n", prog, custom->name.c_str());
+    return kExitConfig;
+  }
+  
+
+ ```
+<br><br> **2.2 params**
+<br>
+```cpp 
+struct RunnerDeps {
+ParamMap params;
+~}
+
+deps.params = cfg.strategy.params;
+
+```
+<br> **3.**
 
 
