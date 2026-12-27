@@ -10,3 +10,4 @@
  <br>&emsp; 1. IOC Hedge vs Post-Only Hedge  
  <br>&emsp; 2. Multi-leg or Failover
  <br>&emsp; 3. Factor-Level Exposure Management and De-risking
+ 
