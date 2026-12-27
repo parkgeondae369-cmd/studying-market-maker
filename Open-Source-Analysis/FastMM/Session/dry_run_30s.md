@@ -92,12 +92,18 @@ try {
   }
 ```
 
-<br>**4. live_factory**
+<br>**3.1 factories**
 
 
 ```cpp
-std::unique_ptr<IEngineRunner> runner;
+template <class S, Transports Enabled = Transports::All>
+void register_strategy(StrategyRegistry& r) {
+ if constexpr (has(Enabled, Transports::Live)) add(TransportKind::Live, &live_factory<S>);
+} //S : basicMM , add calls try_add of class StrategyRegistry.
+```
+<br>result : e.factories[1] = &live_factory<BasicMM>; // live = 1
+
+**4. live factory**
 
 
-  
-```  
+
