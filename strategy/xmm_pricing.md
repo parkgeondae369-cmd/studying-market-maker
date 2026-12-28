@@ -37,6 +37,9 @@
 <br><img width="400"  alt="image" src="https://github.com/user-attachments/assets/189d131d-333b-4cb3-820d-2daacd642d6d" />
 <br><br><br>**4. Quote Venue's fair Value**
 <br><br>fair  = ref + basis + carry
+
+<br>>>1. Bid side: Since a fill generates a funding gain equal to carry, buying at a higher price by the same amount preserves the break-even point. → Shift the bid upward by carry.<br><br><br>
+
 <br><br><br>**5. half spread, bid**
 <br>half  = fair * (edge_bps + quote maker fee + hedge taker fee + slippage_bps)
 <br>>> edge : margine.
