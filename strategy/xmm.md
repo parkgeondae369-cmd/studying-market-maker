@@ -25,12 +25,22 @@
 <br><img width="200" alt="image" src="https://github.com/user-attachments/assets/1abc7cb2-7f73-44b6-8d8f-fb20a8955021" /><br>
 <br>**2.2 Mark Basis**
 <br>mark_basis: (quote mark - quote index) - (hedge mark - hedge index)<br>
-<img width="250"  alt="image" src="https://github.com/user-attachments/assets/bff4cba3-e442-498a-a611-95e3ea48384f" />
-
-
-
+<img width="250"  alt="image" src="https://github.com/user-attachments/assets/bff4cba3-e442-498a-a611-95e3ea48384f" /><br>
+<br>>> I : The underlying asset’s reference price, calculated as a weighted average of prices across spot exchanges.
+<br>>> M : The official valuation price of a derivative, used by futures exchanges 
+<br>&emsp; to determine liquidation and calculate unrealized PnL.
+<br><br><br>**3.Funding carry**
 <br>carry = ref * (hedge funding - quote funding) over funding_horizon_s; 0 turns it off
-<br>fair  = ref + basis + carry
+<br>>> ref : refrence price x percentage 
+<br>>> funding_horizon_s  : Estimate the average position holding time in seconds.
+<br><br><img width="500" alt="image"  src="https://github.com/user-attachments/assets/fb833b9a-82c2-40ee-bcfc-c899a447efac" /><br>
+<br><img width="400"  alt="image" src="https://github.com/user-attachments/assets/189d131d-333b-4cb3-820d-2daacd642d6d" />
+<br><br><br>**4. Quote Venue's fair Value**
+<br><br>fair  = ref + basis + carry
+<br><br><br>**5. half spread**
 <br>half  = fair * (edge_bps + quote maker fee + hedge taker fee + slippage_bps)
+<br>>> edge : margine.
+<br><br><br>**6.
+
 <br>bid   = fair - half, rounded down; ask = fair + half, rounded up
 <br>size  = one level of quote_qty, base units
