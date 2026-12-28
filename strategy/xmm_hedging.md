@@ -10,4 +10,11 @@
 <br><img width="200" alt="image" src="https://github.com/user-attachments/assets/7a339bbf-4890-4278-ab4c-90961ad066dc" />
 <br>>>bps : hedge_tolerance_bps.
 <br><br>**4. smaller remainder.**
+<br>>>waits for the next fill, within max_unhedged
+<br><br>**5.inflight**
+<br>>>one hedge at a time, including one sent and not yet acknowledged
+<br><br>**6.sizing**
+<br>>>calculates the hedge size from the current unhedged position
+<br><br>**7.reconciling**
+<br>>>no hedge while a venue reconciles, nor after a start until all venues have replayed their executions
 
