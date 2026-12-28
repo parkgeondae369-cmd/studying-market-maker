@@ -1,7 +1,7 @@
 **[Hedging]**
 <br><br><br> How HedgeExecutor actually submits hedge orders.
 <br><br>**1. exposure** 
-<br>>> unhedged = quote position + hedge position + fallback position  
+<br>>> unhedged = quote position + hedge position + fallback position
 <br><br>**2. when a hedge goes out** 
 <br>>> Rounded-down |unhedged| meets the minimum lot, quantity, and notional requirements.
 <br><br>**3. hedge order** 
@@ -17,4 +17,5 @@
 <br>>>calculates the hedge size from the current unhedged position
 <br><br>**7.reconciling**
 <br>>>no hedge while a venue reconciles, nor after a start until all venues have replayed their executions
+<br><br><br>
 
