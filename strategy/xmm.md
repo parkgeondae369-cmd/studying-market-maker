@@ -5,7 +5,7 @@
  <br><br><br>**2.how to trade?**
  <br>&emsp; 1. Determine the reference price based on the leading exchange.
  <br>&emsp; 2. Submit bid and ask limit orders on the quoting exchange around the reference price.
- <br>&emsp; 3. If a bid or ask order is filled on the (A), immediately submit an opposite-side IOC order on (B)
+ <br>&emsp; 3. If a bid or ask order is filled on the (B), immediately submit an opposite-side IOC order on (A)
  <br><br><br>**3.HedgeExecutor**
  <br>&emsp; 1. IOC Hedge vs Post-Only Hedge
  <br>&emsp; 2. Multi-leg or Failover
