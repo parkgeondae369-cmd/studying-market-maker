@@ -189,3 +189,24 @@ std::unique_ptr<IEngineRunner> make_engine_runner(
   
  ```
  
+**7. configure** 
+<br> 1.change default values of BasicMMParams to config.toml<br>
+
+```cpp
+std::optional<std::string> configure(const ParamMap& m) {
+    Params next = params_;
+
+    if (auto err = next.apply(m)) return err;
+
+    if (auto err = detail::validate_params(next)) return err;
+
+    params_ = next;
+
+    if constexpr (Scope == ParamScope::PerInstrument) {
+        per_instrument_.fill(params_);
+        for (ParamMask& own : own_) own.reset();
+    }
+
+    return std::nullopt;
+}
+```
