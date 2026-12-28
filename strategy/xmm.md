@@ -37,10 +37,10 @@
 <br><img width="400"  alt="image" src="https://github.com/user-attachments/assets/189d131d-333b-4cb3-820d-2daacd642d6d" />
 <br><br><br>**4. Quote Venue's fair Value**
 <br><br>fair  = ref + basis + carry
-<br><br><br>**5. half spread**
+<br><br><br>**5. half spread, bid**
 <br>half  = fair * (edge_bps + quote maker fee + hedge taker fee + slippage_bps)
 <br>>> edge : margine.
-<br><br><br>**6.
+<br>>> bid   = fair - half, rounded down; ask = fair + half, rounded up
+<br><br><br>**6.size**
 
-<br>bid   = fair - half, rounded down; ask = fair + half, rounded up
 <br>size  = one level of quote_qty, base units
