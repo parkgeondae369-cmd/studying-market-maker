@@ -96,6 +96,12 @@ try {
 
 
 ```cpp
+class StrategyRegistry {
+AddResult try_add(~){
+e.factories[k] = factory;   
+}}
+
+
 template <class S, Transports Enabled = Transports::All>
 void register_strategy(StrategyRegistry& r) {
  if constexpr (has(Enabled, Transports::Live)) add(TransportKind::Live, &live_factory<S>);
@@ -103,7 +109,83 @@ void register_strategy(StrategyRegistry& r) {
 ```
 <br>result : e.factories[1] = &live_factory<BasicMM>; // live = 1
 
-**4. live factory**
+**4. live factory , make_live_runner , make_engine_runner**
+<br> runner = live_factory<BasicMM>(kind, deps)<br>
 
+```cpp
+template <class S>
+std::unique_ptr<IEngineRunner> live_factory(
+    TransportKind kind, RunnerDeps& deps
+) {
+    static_assert(StrategyLike<S>,
+                  "fastmm: live_factory<S> needs a strategy: static name(), static schema() and a "
+                  "default constructor");
 
+    return live::make_live_runner<S>(kind, deps);
+}
+----------------------------
+struct LiveBackend {
+    TscClock* clock = nullptr;
+    LiveTransport* transport = nullptr;
+    RingFeed* feed = nullptr;
+};
 
+-------------------------------
+template <StrategyLike S>
+std::unique_ptr<IEngineRunner> make_live_runner(
+    TransportKind kind, RunnerDeps& deps
+) {
+    if (kind != TransportKind::Live || deps.backend == nullptr)
+        return nullptr;
+
+    auto* b = static_cast<LiveBackend*>(deps.backend);  //pointer of LiveBackend
+
+    return make_engine_runner<S>(
+        deps, *b->clock, *b->transport, *b->feed
+    );
+}
+
+------------------------
+std::unique_ptr<IEngineRunner> make_engine_runner(
+    RunnerDeps& deps,
+    Clock& clock,
+    Transport& transport,
+    Feed& feed
+) {
+    using E = Engine<S, Clock, Transport, Feed>;
+
+    auto strategy = std::make_unique<S>();
+
+    if (auto err = strategy->configure(deps.params))
+        throw std::invalid_argument(std::string(S::name()) + ": " + *err);
+
+    if constexpr (requires(const S& s) {
+        s.check_instruments(*deps.instruments);
+    }) {
+        if (auto err = strategy->check_instruments(*deps.instruments))
+            throw std::invalid_argument(std::string(S::name()) + ": " + *err);
+    }
+
+    auto engine = std::make_unique<E>(
+        deps.engine,
+        *deps.instruments,
+        clock,
+        transport,
+        feed,
+        *strategy,
+        deps.journal_ring,
+        deps.record_ring
+    );
+
+    return std::make_unique<EngineRunner<E, S>>(
+        std::move(strategy), std::move(engine)
+    );
+}
+```
+**6.Initiate basic mm** 
+```cpp
+
+  engine_thread = std::thread([&] { runner->run(); });
+  
+ ```
+ 
