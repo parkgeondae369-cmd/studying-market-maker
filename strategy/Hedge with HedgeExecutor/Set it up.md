@@ -1,5 +1,5 @@
 **[Set it up]**
-<br>**1. Add a HedgeExecutor member to the strategy. In on_start, add the sources and the hedges, then call start**
+<br><br>**1. Add a HedgeExecutor member to the strategy. In on_start, add the sources and the hedges, then call start**
 <br>
 ```cpp
 void on_start(auto& ctx) noexcept {
@@ -14,7 +14,7 @@ void on_start(auto& ctx) noexcept {
   c.derisk_interval = milliseconds(500);    //De-risking attempt interval (0.5s)
   c.derisk_tolerance = p.hedge_tolerance_bps; // IOC slippage tolerance
   hedge_.reset();                  //Clears and resets the object's internal state
-  static_cast<void>(hedge_.add_source(kQuote));  //kQuote : maker order. 
+  static_cast<void>(hedge_.add_source(kQuote));  //kQuote : quote instrument 
   static_cast<void>(hedge_.add_hedge(InstrumentId{1}, p.hedge_tolerance_bps)); //1st hedging instrument
   static_cast<void>(hedge_.add_hedge(InstrumentId{2}, p.hedge_tolerance_bps));  // 2nd hedging instrument
   if (!hedge_.start(ctx, c)) return;
@@ -22,8 +22,8 @@ void on_start(auto& ctx) noexcept {
 }
 ```
 
-<br>**2. forward hook**
-<br> 1.The strategy forwards hook received from the engine to the HedgeExecutor.
+<br><br>**2. forward hook**
+<br><br> 1.The strategy forwards hook received from the engine to the HedgeExecutor.
 <br> 2. Each returns whether the event concerned the executor, so the strategy can requote only then
 <br> 3. HedgeExecutor does not have its own timer.
 <br>>>The strategy calls hedge_.on_timer() on every kTimer tick, triggering HedgeExecutor's internal time-based logic
@@ -53,27 +53,27 @@ void on_balance(auto& ctx, const BalanceMsg& m) noexcept {  // When the exchange
   if (hedge_.on_balance(ctx, m)) quote(ctx);
 }
 ```
-**3.Quote from what the executor can do**
-<br>1. Pull the quotes while can_hedge(ctx) is false.
+<br>**3.Quote from what the executor can do**
+<br><br>1. Pull the quotes while can_hedge(ctx) is false.
 <br>2. when executor is on hold() 
 <br> &emsp;>> quote only the side that reduces the residual.<br>
 
 ```cpp
 void quote(auto& ctx) noexcept {
-  const auto& b = ctx.book(kQuote);
+  const auto& b = ctx.book(kQuote);     //read orderbook data of kquote (kquote : quote instrument.)
   if (!hedge_.ready() || !b.is_valid() || !hedge_.can_hedge(ctx)) {
     ctx.pull_quotes(kQuote);
     return;
   }
   const Instrument& inst = ctx.instrument(kQuote);
-  const Price m = b.mid();
-  const Price half = m * params().half_spread_bps;
-  const Qty qty = inst.round_qty(params().quote_qty);
-  const Qty open = hedge_.residual(ctx);
-  DesiredQuotes q;
+  const Price m = b.mid();                                  //Quote mid will catch up to fair.
+  const Price half = m * params().half_spread_bps;          // bps : percentage.
+  const Qty qty = inst.round_qty(params().quote_qty);      
+  const Qty open = hedge_.residual(ctx);                 //unhedged_residual.
+  DesiredQuotes q;          //the target quote state the strategy wants resting on the exchange.
   if (!(hedge_.held() && open.is_positive())) q.bid(inst.round_price(m - half, Side::Buy), qty);
-  if (!(hedge_.held() && open.is_negative())) q.ask(inst.round_price(m + half, Side::Sell), qty);
-  keep_passive(q, b.best_bid().price, b.best_ask().price, inst.tick);
-  ctx.set_quotes(kQuote, q);
+  if (!(hedge_.held() && open.is_negative())) q.ask(inst.round_price(m + half, Side::Sell), qty);  // set the bid/ask in q
+  keep_passive(q, b.best_bid().price, b.best_ask().price, inst.tick);   //q.bid >= best_ask , q.ask <= best_bid (inst.tick)
+  ctx.set_quotes(kQuote, q);    //set order to quote instrument
 }
 ```
