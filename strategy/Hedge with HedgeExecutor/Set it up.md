@@ -1,2 +1,54 @@
 **[Set it up]**
-<br>Add a HedgeExecutor member to the strategy class; in on_start, register the instruments to monitor (sources) and the ones to hedge with (hedges), then call start().
+<br>1. Add a HedgeExecutor member to the strategy. In on_start, add the sources and the hedges, then call start
+<br>
+```cpp
+void on_start(auto& ctx) noexcept {
+  const HedgedParams& p = params();
+  HedgeExecutor::Config c;
+  c.name = "hedged_mm";
+  c.tag = 0x4844'4745;          // Tag for regular hedge orders
+  c.derisk_tag = 0x4844'5253;   // Tag for de-risking orders
+  c.stale = milliseconds(2000);   // Stale quote threshold for the hedge instrument : 2s
+  c.derisk_after = p.derisk_after_ms; //Unhedged duration before triggering de-risking
+  c.derisk_step = p.quote_qty;        //de-risk >> Max de-risking qty per attempt
+  c.derisk_interval = milliseconds(500);    //De-risking attempt interval (0.5s)
+  c.derisk_tolerance = p.hedge_tolerance_bps; // IOC slippage tolerance
+  hedge_.reset();                  //Clears and resets the object's internal state
+  static_cast<void>(hedge_.add_source(kQuote));  //kQuote : maker order. 
+  static_cast<void>(hedge_.add_hedge(InstrumentId{1}, p.hedge_tolerance_bps)); //1st hedging instrument
+  static_cast<void>(hedge_.add_hedge(InstrumentId{2}, p.hedge_tolerance_bps));  // 2nd hedging instrument
+  if (!hedge_.start(ctx, c)) return;
+  static_cast<void>(ctx.every(milliseconds(100), kTimer)); //0.1s timer.
+}
+```
+
+<br>**2. forward hook**
+<br> 1.The strategy forwards hook received from the engine to the HedgeExecutor.
+<br> 2. Each returns whether the event concerned the executor, so the strategy can requote only then
+<br> 3. HedgeExecutor does not have its own timer.
+<br>>>The strategy calls hedge_.on_timer() on every kTimer tick, triggering HedgeExecutor's internal time-based logic<br>
+
+```cpp
+// The executor sees every hook it needs; the quotes follow what it can do.
+void on_book(auto& ctx, InstrumentId id, const auto&) noexcept {
+  hedge_.on_book(ctx, id);
+  quote(ctx);
+}
+void on_fill(auto& ctx, const Fill& f) noexcept {
+  if (hedge_.on_fill(ctx, f)) quote(ctx);
+}
+void on_order_update(auto& ctx, const OmsUpdate& u) noexcept {
+  if (hedge_.on_order_update(ctx, u)) quote(ctx);
+}
+void on_timer(auto& ctx, TimerId, std::uint64_t) noexcept {
+  hedge_.on_timer(ctx);
+  quote(ctx);
+}
+void on_connection(auto& ctx, const ConnectionStateMsg& m) noexcept {
+  hedge_.on_connection(ctx, m);
+  quote(ctx);
+}
+void on_balance(auto& ctx, const BalanceMsg& m) noexcept {
+  if (hedge_.on_balance(ctx, m)) quote(ctx);
+}
+```
