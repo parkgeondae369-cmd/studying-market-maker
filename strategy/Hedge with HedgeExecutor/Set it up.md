@@ -26,22 +26,23 @@ void on_start(auto& ctx) noexcept {
 <br> 1.The strategy forwards hook received from the engine to the HedgeExecutor.
 <br> 2. Each returns whether the event concerned the executor, so the strategy can requote only then
 <br> 3. HedgeExecutor does not have its own timer.
-<br>>>The strategy calls hedge_.on_timer() on every kTimer tick, triggering HedgeExecutor's internal time-based logic<br>
+<br>>>The strategy calls hedge_.on_timer() on every kTimer tick, triggering HedgeExecutor's internal time-based logic
+<br>
 
 ```cpp
 // The executor sees every hook it needs; the quotes follow what it can do.
-void on_book(auto& ctx, InstrumentId id, const auto&) noexcept {
-  hedge_.on_book(ctx, id);
-  quote(ctx);
+void on_book(auto& ctx, InstrumentId id, const auto&) noexcept {  //ctx: The strategy accesses the engine's data.
+  hedge_.on_book(ctx, id);  // Forwards the newly received quote update to HedgeExecutor.
+  quote(ctx);    //Updates the strategy’s maker quotes (requotes). /quote is in strategy.
 }
 void on_fill(auto& ctx, const Fill& f) noexcept {
-  if (hedge_.on_fill(ctx, f)) quote(ctx);
+  if (hedge_.on_fill(ctx, f)) quote(ctx);           //Forward the fill event (f) to HedgeExecutor.
 }
 void on_order_update(auto& ctx, const OmsUpdate& u) noexcept {
-  if (hedge_.on_order_update(ctx, u)) quote(ctx);
-}
+  if (hedge_.on_order_update(ctx, u)) quote(ctx);    //if order state is changed, releated information is transfered
+}                                                    //to hedge executor.
 void on_timer(auto& ctx, TimerId, std::uint64_t) noexcept {
-  hedge_.on_timer(ctx);
+  hedge_.on_timer(ctx);                                            //on timer. 
   quote(ctx);
 }
 void on_connection(auto& ctx, const ConnectionStateMsg& m) noexcept {
