@@ -1,5 +1,5 @@
 **[Set it up]**
-<br>1. Add a HedgeExecutor member to the strategy. In on_start, add the sources and the hedges, then call start
+<br>**1. Add a HedgeExecutor member to the strategy. In on_start, add the sources and the hedges, then call start**
 <br>
 ```cpp
 void on_start(auto& ctx) noexcept {
@@ -45,11 +45,35 @@ void on_timer(auto& ctx, TimerId, std::uint64_t) noexcept {
   hedge_.on_timer(ctx);                                            //on timer. 
   quote(ctx);
 }
-void on_connection(auto& ctx, const ConnectionStateMsg& m) noexcept {
-  hedge_.on_connection(ctx, m);
+void on_connection(auto& ctx, const ConnectionStateMsg& m) noexcept {   //When a venue's connection state changes
+  hedge_.on_connection(ctx, m);   
   quote(ctx);
 }
-void on_balance(auto& ctx, const BalanceMsg& m) noexcept {
+void on_balance(auto& ctx, const BalanceMsg& m) noexcept {  // When the exchange account balance is updated
   if (hedge_.on_balance(ctx, m)) quote(ctx);
+}
+```
+**3.Quote from what the executor can do**
+<br>1. Pull the quotes while can_hedge(ctx) is false.
+<br>2. when executor is on hold() 
+<br> &emsp;>> quote only the side that reduces the residual.<br>
+
+```cpp
+void quote(auto& ctx) noexcept {
+  const auto& b = ctx.book(kQuote);
+  if (!hedge_.ready() || !b.is_valid() || !hedge_.can_hedge(ctx)) {
+    ctx.pull_quotes(kQuote);
+    return;
+  }
+  const Instrument& inst = ctx.instrument(kQuote);
+  const Price m = b.mid();
+  const Price half = m * params().half_spread_bps;
+  const Qty qty = inst.round_qty(params().quote_qty);
+  const Qty open = hedge_.residual(ctx);
+  DesiredQuotes q;
+  if (!(hedge_.held() && open.is_positive())) q.bid(inst.round_price(m - half, Side::Buy), qty);
+  if (!(hedge_.held() && open.is_negative())) q.ask(inst.round_price(m + half, Side::Sell), qty);
+  keep_passive(q, b.best_bid().price, b.best_ask().price, inst.tick);
+  ctx.set_quotes(kQuote, q);
 }
 ```
