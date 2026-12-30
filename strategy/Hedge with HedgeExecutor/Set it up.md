@@ -94,5 +94,12 @@ residual = sum of source positions + sum of hedge positions - target     (base u
 <br><img width="600"  alt="image" src="https://github.com/user-attachments/assets/d31d52b6-53bd-4603-af4f-379e6825fe01" />
 <br><br>**2. Hedge**
 <br>&emsp;2-1. IOC limit on the first usable hedge instrument.
-<br>&emsp;2-2. -residual(base unit : 1BTC) in its contracts : make residual zero.
+<br>&emsp;2-2. -Residual(base unit : 1BTC) in its contracts : make residual zero.
 <br>&emsp; <img width="400"  alt="image" src="https://github.com/user-attachments/assets/1a71e8a1-d386-413b-89fc-5296174b3b38" />
+<br>&emsp;2-3. Rounded down to the lot.
+<br>&emsp;&emsp;>> Hedge orders: round down..
+<br>&emsp;2-4. capped at max_qty.
+<br>&emsp;2-5. priced its tolerance through the touch
+<br>&emsp;2-6. then cut to what [risk] admits for one order.
+<br>&emsp;&emsp;>> it is connected with Can_hedge ( de-risk , fallback )
+
