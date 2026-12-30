@@ -104,12 +104,26 @@ residual = sum of source positions + sum of hedge positions - target     (base u
 <br>&emsp;&emsp;>> it is connected with Can_hedge ( de-risk , fallback )
 <br><br>**Sizing comes from positions(not from fill counts / restart)**
 <br>**order is in flight at a time : waiting for its terminal confirmation**
-<br><br><br>**3. 8 edge-case handling rules**
-<br><br>1. qyt limit. : ctx.risk_headroom
-<br><img width="600"  alt="image" src="https://github.com/user-attachments/assets/94dcf19c-b577-4ba3-ada6-d60671baea0f" />
-<br>>>risk 
-<br><br>2.
-<br><img width="600"  alt="image" src="https://github.com/user-attachments/assets/1ca76cad-d011-4bc4-80e3-f12de801ea8a" />
+<br><br><br>**3. 8 edge-case handling rules : situation , what executor does.**
+<br><br>1. order quantity <= risk headroom : cut orders
+<br><img width="600"  alt="image" src="https://github.com/user-attachments/assets/f4cc73b8-c8c4-4d73-8008-fa8bbf291e68" />
+<br><br>2. if cut orders are lower than min. (headroom < min)
+<br><img width="600"  alt="image" src="https://github.com/user-attachments/assets/e91993af-c08e-4bcc-a5da-b6aef6c7cb42" />
+<br>>>sends the order whole; the engine refuses it, which counts as a failure of the instrument
+<br><br>3. residual under the lot, min_qty or min_notional.
+<br><img width="600" alt="image" src="https://github.com/user-attachments/assets/0ae6411f-d7e9-49ec-b0ac-a1c6edd906d9" />
+<br>>>even if we can transfer Backup Hedge Venue residual, we don't send order.
+<br><br>4. residual under the lot or min_qty of every hedge instrument
+<br><img width="600" alt="image" src="https://github.com/user-attachments/assets/f4acbf31-e3d6-488a-8960-7b037a8cb905" />
+<br>>> Even if all hedge venue died, we don't send order.
+<br><br>5. a venue is reconciling : 
+<br><img width="600"  alt="image" src="https://github.com/user-attachments/assets/a4b91fd9-c656-49b4-aee7-cd5257e738c3" />
+<br>>> passes by itself. : use Backup Hedge Venue 
+<br><br>6. Counts a failure 
+<br><img width="600"  alt="image" src="https://github.com/user-attachments/assets/e889cf7c-2809-4b87-93f8-d67c1763cd4d" />
+<br><br>7. Without the venue saying how
+<br><img width="600"  alt="image" src="https://github.com/user-attachments/assets/2670c56d-e4bb-4afd-891f-0258d03e1ca3" />
+<br>>>uncertain_hold : ack-timeout cancel / reconciliation drop with quantity unaccounted for / generic VenueReject
 
 
 
