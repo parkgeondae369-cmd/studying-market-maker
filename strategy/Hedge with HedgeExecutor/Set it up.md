@@ -102,4 +102,6 @@ residual = sum of source positions + sum of hedge positions - target     (base u
 <br>&emsp;2-5. priced its tolerance through the touch
 <br>&emsp;2-6. then cut to what [risk] admits for one order.
 <br>&emsp;&emsp;>> it is connected with Can_hedge ( de-risk , fallback )
+<br><br>**Sizing comes from positions(not from fill counts / restart)**
+
 
