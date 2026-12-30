@@ -125,6 +125,16 @@ residual = sum of source positions + sum of hedge positions - target     (base u
 <br><img width="600"  alt="image" src="https://github.com/user-attachments/assets/2670c56d-e4bb-4afd-891f-0258d03e1ca3" />
 <br>>>uncertain_hold : ack-timeout cancel / reconciliation drop with quantity unaccounted for / generic VenueReject
 
+<br><br><br><br>**5. Hedge a factor.
+<br>1. hedge order quantity.
+<br><img width="400" alt="image" src="https://github.com/user-attachments/assets/64c1f983-a9de-4bdd-8900-735c3b17cfb5" />
+<br>>>loading : The sensitivity of one hedge contract's value to a move in one unit contract's value.
+```cpp
+hedge_.set_factor(ctx.factor("SOXL"));   // [factors.SOXL] unit = "binance_usdm:SOXLUSDT"
+hedge_.add_hedge(soxl, Ratio::from_bps(5));  //hedge limit bps.
+hedge_.start(ctx, cfg);
+```
+<br>
 
-
+??A fill on any instrument that loads the factor wakes the executor, as a source fill does. A beta book of single stocks hedged with an index future, or an option book's delta with the perpetual, is the same setup with different loadings.???
 
