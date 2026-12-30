@@ -23,9 +23,9 @@ void on_start(auto& ctx) noexcept {
 ```
 
 <br><br>**2. forward hook**
-<br><br> 1.The strategy forwards hook received from the engine to the HedgeExecutor.
-<br> 2. Each returns whether the event concerned the executor, so the strategy can requote only then
-<br> 3. HedgeExecutor does not have its own timer.
+<br><br> 2-1.The strategy forwards hook received from the engine to the HedgeExecutor.
+<br> 2-2. Each returns whether the event concerned the executor, so the strategy can requote only then
+<br> 2-3. HedgeExecutor does not have its own timer.
 <br>>>The strategy calls hedge_.on_timer() on every kTimer tick, triggering HedgeExecutor's internal time-based logic
 <br>
 
@@ -54,8 +54,8 @@ void on_balance(auto& ctx, const BalanceMsg& m) noexcept {  // When the exchange
 }
 ```
 <br>**3.Quote from what the executor can do**
-<br><br>1. Pull the quotes while can_hedge(ctx) is false.
-<br>2. when executor is on hold() 
+<br><br>**3-1. Pull the quotes while can_hedge(ctx) is false.**
+<br>**3-2. when executor is on hold()** 
 <br> &emsp;>> quote only the side that reduces the residual.<br>
 
 ```cpp
@@ -77,3 +77,19 @@ void quote(auto& ctx) noexcept {
   ctx.set_quotes(kQuote, q);    //set order to quote instrument
 }
 ```
+<br><br>**3-3 Cautions** 
+<br>&emsp; 1. Can_hedge : false
+<br>&emsp;&emsp;>> no hedge instrument can take a hedge that adds to its position
+<br>&emsp;&emsp;>> hedging is halted.
+<br>&emsp; 2. set_target(qty)
+<br>&emsp;&emsp;>> unhedged = net position(quoting position + hedging position) - target. : we set the target.
+<br>&emsp; 3. Modifiable and Fixed Parameters after on_start
+<br>&emsp;&emsp;>> Modifiable : set_config and set_tolerance / Fixed : legs
+
+<br><br><br><br>**4.What it sends**
+<br><br>1. residual
+```cpp
+residual = sum of source positions + sum of hedge positions - target     (base units: qty * contract_multiplier)
+```
+<br><img width="600"  alt="image" src="https://github.com/user-attachments/assets/d31d52b6-53bd-4603-af4f-379e6825fe01" />
+<br>
