@@ -87,9 +87,12 @@ void quote(auto& ctx) noexcept {
 <br>&emsp;&emsp;>> Modifiable : set_config and set_tolerance / Fixed : legs
 
 <br><br><br><br>**4.What it sends**
-<br><br>1. residual
+<br><br>**1. Residual**
 ```cpp
 residual = sum of source positions + sum of hedge positions - target     (base units: qty * contract_multiplier)
 ```
 <br><img width="600"  alt="image" src="https://github.com/user-attachments/assets/d31d52b6-53bd-4603-af4f-379e6825fe01" />
-<br>
+<br><br>**2. Hedge**
+<br>&emsp;2-1. IOC limit on the first usable hedge instrument.
+<br>&emsp;2-2. -residual(base unit : 1BTC) in its contracts : make residual zero.
+<br>&emsp; <img width="400"  alt="image" src="https://github.com/user-attachments/assets/1a71e8a1-d386-413b-89fc-5296174b3b38" />
